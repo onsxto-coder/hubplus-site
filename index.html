@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub+ Company Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a left-aligned heritage ledger. Big founding year as the anchor,
+   a ruled column grid, sections separated by hairlines rather than cards. */
+:root{
+  --paper:#eef1ec;
+  --surface:#f8faf6;
+  --ink:#12302a;
+  --muted:#55695f;
+  --rule:#c4cec6;
+  --accent:#d98a00;
+  --accent-ink:#12302a;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1f1b;--surface:#152a25;--ink:#e6efe8;--muted:#9bb0a5;
+    --rule:#2c4640;--accent:#f0a826;--accent-ink:#0e1f1b;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1f1b;--surface:#152a25;--ink:#e6efe8;--muted:#9bb0a5;
+  --rule:#2c4640;--accent:#f0a826;--accent-ink:#0e1f1b;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.55}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0}
+
+/* Header */
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px 0}
+.logo{font-family:var(--display);font-weight:900;font-stretch:112%;font-size:1.4rem;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{font-family:var(--display);font-weight:600;font-size:.9rem;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--accent)}
+
+/* Hero */
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-weight:900;font-stretch:118%;font-size:clamp(3.4rem,15vw,9rem);letter-spacing:-.04em;margin:10px 0 6px}
+.hero h1 span{color:var(--accent)}
+.tag{font-size:clamp(1.3rem,3.6vw,1.9rem);font-style:italic;max-width:24ch}
+.facts{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:36px}
+.fact b{display:block;font-family:var(--display);font-weight:800;font-size:2.2rem;font-variant-numeric:tabular-nums;line-height:1}
+.fact small{font-family:var(--display);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cta{display:inline-block;margin-top:36px;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:800;text-decoration:none;padding:14px 22px;border-radius:2px}
+.cta:hover{filter:brightness(1.07)}
+
+/* Sections */
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px}
+@media (max-width:700px){.split{grid-template-columns:1fr}}
+h2{font-weight:800;font-stretch:110%;font-size:clamp(1.6rem,4.5vw,2.3rem);letter-spacing:-.02em}
+.body{display:grid;gap:18px;max-width:62ch}
+
+
+.list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.list li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--rule)}
+.list li:first-child{border-top:0;padding-top:0}
+.num{font-family:var(--display);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.list h3{font-weight:700;font-size:1.15rem;margin-bottom:6px}
+
+/* Timeline */
+.time{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink)}
+.time li{position:relative;padding:0 0 26px 22px}
+.time li:last-child{padding-bottom:0}
+.time li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--accent);border:3px solid var(--paper)}
+.time b{font-family:var(--display);font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums;display:block}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.contact div{border-top:3px solid var(--ink);padding-top:10px}
+.contact dt,.label{font-family:var(--display);font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.contact p{overflow-wrap:anywhere}
+
+footer{padding:28px 0 40px;font-family:var(--display);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Hub<span>+</span></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">What we do</a>
+      <a href="#story">Our story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Family company · Est. 1965</p>
+      <h1>Hub<span>+</span></h1>
+      <p class="tag">A family company since 1965, in agriculture, products, services and media, with hospitality on the way.</p>
+      <div class="facts">
+        <div class="fact"><b>1965</b><small>Founded</small></div>
+        <div class="fact"><b>61</b><small>Years in business</small></div>
+        <div class="fact"><b>Family</b><small>Owned and run</small></div>
+      </div>
+      <a class="cta" href="#contact">Get in touch</a>
+    </div>
+
+    <section id="about">
+      <div class="split">
+        <h2>About us</h2>
+        <div class="body">
+          <p>Hub+ is a family company. We started in 1965 and the family still runs the business today.</p>
+          <p>Our businesses cover agriculture, products and services. In 2012 we established a media company. We are now building a hospitality company.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="split">
+        <h2>What we do</h2>
+        <ol class="list">
+          <li><span class="num">01</span><div><h3>Agriculture</h3></div></li>
+          <li><span class="num">02</span><div><h3>Products</h3></div></li>
+          <li><span class="num">03</span><div><h3>Services</h3></div></li>
+          <li><span class="num">04</span><div><h3>Media</h3><p>Established 2012</p></div></li>
+          <li><span class="num">05</span><div><h3>Hospitality</h3><p>In development</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="split">
+        <h2>Our story</h2>
+        <ol class="time">
+          <li><b>1965</b><p>The family founds the company.</p></li>
+          <li><b>2012</b><p>Hub+ establishes a media company.</p></li>
+          <li><b>2026</b><p>61 years on, Hub+ is still a family company, and is building a hospitality company.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="split">
+        <h2>Contact</h2>
+        <div class="body">
+          <p>We would like to hear from you.</p>
+          <div class="contact">
+            <div><p class="label">Email</p><p><a href="mailto:support@hubplus.org">support@hubplus.org</a></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Hub+</span>
+      <span>A family company since 1965</span>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
+
